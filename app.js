@@ -5,7 +5,7 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261226-provider-key-links";
+import { getUiLanguage } from "./localization.js?v=20261226-language-default";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
 const videoInput = document.querySelector("#video-input");

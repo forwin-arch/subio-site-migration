@@ -372,11 +372,22 @@ const englishToKorean = translations
 let language = readLanguage();
 
 function readLanguage() {
+  let savedLanguage = null;
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "ko";
+    savedLanguage = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return "ko";
+    savedLanguage = null;
   }
+  const browserLanguages = window.navigator?.languages;
+  const browserLocale = Array.isArray(browserLanguages) && browserLanguages.length
+    ? browserLanguages[0]
+    : window.navigator?.language;
+  return resolveUiLanguage(savedLanguage, browserLocale);
+}
+
+export function resolveUiLanguage(savedLanguage, browserLocale) {
+  if (savedLanguage === "ko" || savedLanguage === "en") return savedLanguage;
+  return /^ko(?:[-_]|$)/i.test(String(browserLocale ?? "").trim()) ? "ko" : "en";
 }
 
 export function getUiLanguage() {
@@ -588,7 +599,7 @@ function initializeLocalization() {
     try {
       window.localStorage.setItem(STORAGE_KEY, language);
     } catch {
-      language = "ko";
+      // Keep the user's current selection for this session.
     }
     applyLanguage();
   });
