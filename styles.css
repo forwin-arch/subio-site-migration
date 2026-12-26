@@ -220,7 +220,11 @@ select:disabled { color: #778398; }
 .provider-credential-actions .credential-remove { color: #e29b9b; }
 .provider-credentials .empty-state { padding: 10px 0; }
 .coin-topup-panel { padding: 18px; }
-.coin-package-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.coin-package-select { display: grid; gap: 7px; margin-top: 14px; }
+.coin-package-select label { color: #dce3f1; font-size: 10px; font-weight: 600; }
+.coin-package-select select { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid #39455f; border-radius: 9px; background: #121a28; color: #e8ecf5; font: inherit; font-size: 11px; }
+.coin-package-select select:disabled { opacity: .6; }
+.coin-package-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0 14px; }
 .coin-package-card { display: grid; gap: 8px; padding: 13px; border: 1px solid #303a50; border-radius: 10px; background: #121a28; }
 .coin-package-card strong { color: #e4ddff; font-size: 12px; }
 .coin-package-card span { color: #9aa6ba; font-size: 10px; }

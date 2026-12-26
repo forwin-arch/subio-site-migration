@@ -5,7 +5,8 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261226-v014";
+import { getUiLanguage } from "./localization.js?v=20261227-paypal-package-select";
+import { getSelectedPayPalPackage } from "./paypal-package-selection.js";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
 const videoInput = document.querySelector("#video-input");
@@ -41,6 +42,7 @@ const topbarCreditBalance = document.querySelector("#topbar-credit-balance");
 const sidebarCreditBalance = document.querySelector("#sidebar-credit-balance");
 const coinTopupBalance = document.querySelector("#coin-topup-balance");
 const paypalPaymentStatus = document.querySelector("#paypal-payment-status");
+const paypalPackageSelect = document.querySelector("#paypal-package-select");
 const coinPackageList = document.querySelector("#coin-package-list");
 const creditHistoryStatus = document.querySelector("#credit-history-status");
 const creditHistoryList = document.querySelector("#credit-history-list");
@@ -93,6 +95,7 @@ let providerRouting = { speech: "gemini", translation: "gemini" };
 let creditBalance = null;
 let paypalConfig = null;
 let paypalSdkPromise = null;
+let selectedPayPalPackageId = "";
 let adminAuthorized = false;
 let adminMembers = [];
 let adminPageTokens = [null];
@@ -429,6 +432,10 @@ async function refreshProviderCredentials() {
 }
 
 function updateAccountUi(user) {
+  if (currentUser?.uid !== user?.uid) {
+    selectedPayPalPackageId = "";
+    paypalConfig = null;
+  }
   if (currentUser && currentUser.uid !== user?.uid) {
     providerCredentials = [];
     updateCreditBalance(null);
@@ -567,6 +574,23 @@ function formatPayPalPackageAmount(amountMinor) {
 }
 
 function renderPayPalPackages() {
+  const packages = paypalConfig?.enabled && Array.isArray(paypalConfig.packages)
+    ? paypalConfig.packages
+    : [];
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "충전 상품 선택";
+  const options = packages.map((product) => {
+    const option = document.createElement("option");
+    option.value = product.id;
+    option.textContent = `${product.label} · ${product.coins} 코인 · ${formatPayPalPackageAmount(product.amountMinor)}`;
+    return option;
+  });
+  paypalPackageSelect.replaceChildren(placeholder, ...options);
+  selectedPayPalPackageId = getSelectedPayPalPackage(packages, selectedPayPalPackageId)?.id || "";
+  paypalPackageSelect.value = selectedPayPalPackageId;
+  paypalPackageSelect.disabled = packages.length === 0;
+
   if (!paypalConfig?.enabled) {
     coinPackageList.replaceChildren(Object.assign(document.createElement("p"), {
       className: "empty-state",
@@ -575,20 +599,30 @@ function renderPayPalPackages() {
     return;
   }
 
-  const cards = paypalConfig.packages.map((product) => {
-    const card = document.createElement("article");
-    card.className = "coin-package-card";
-    const name = document.createElement("strong");
-    name.textContent = product.label;
-    const amount = document.createElement("span");
-    amount.textContent = `${product.coins} 코인 · ${formatPayPalPackageAmount(product.amountMinor)}`;
-    const button = document.createElement("div");
-    button.className = "paypal-button-container";
-    button.id = `paypal-button-${product.id}`;
-    card.append(name, amount, button);
-    return card;
-  });
-  coinPackageList.replaceChildren(...cards);
+  renderSelectedPayPalPackage();
+}
+
+function renderSelectedPayPalPackage() {
+  const product = getSelectedPayPalPackage(paypalConfig?.packages, selectedPayPalPackageId);
+  if (!product) {
+    coinPackageList.replaceChildren(Object.assign(document.createElement("p"), {
+      className: "empty-state",
+      textContent: "상품을 선택하면 결제를 진행할 수 있습니다."
+    }));
+    return;
+  }
+
+  const card = document.createElement("article");
+  card.className = "coin-package-card";
+  const name = document.createElement("strong");
+  name.textContent = product.label;
+  const amount = document.createElement("span");
+  amount.textContent = `${product.coins} 코인 · ${formatPayPalPackageAmount(product.amountMinor)}`;
+  const button = document.createElement("div");
+  button.className = "paypal-button-container";
+  button.id = `paypal-button-${product.id}`;
+  card.append(name, amount, button);
+  coinPackageList.replaceChildren(card);
 }
 
 function loadPayPalSdk() {
@@ -613,41 +647,42 @@ function loadPayPalSdk() {
   return paypalSdkPromise;
 }
 
-async function renderPayPalButtons() {
+async function renderPayPalButtons(packageId) {
+  const product = getSelectedPayPalPackage(paypalConfig?.packages, packageId);
+  if (!product) return;
   const paypal = await loadPayPalSdk();
-  for (const product of paypalConfig.packages) {
-    const container = document.getElementById(`paypal-button-${product.id}`);
-    if (!container) continue;
-    const button = paypal.Buttons({
-      style: { layout: "vertical", shape: "rect", label: "paypal", height: 36 },
-      createOrder: async () => {
-        if (!currentUser || !firebaseClient) throw new Error("Google login is required.");
-        const order = await firebaseClient.call("createPayPalOrder", {
-          requestId: crypto.randomUUID(),
-          packageId: product.id
-        });
-        return order.orderId;
-      },
-      onApprove: async (data) => {
-        paypalPaymentStatus.textContent = "PayPal 결제를 서버에서 확인하고 있습니다.";
-        try {
-          const result = await firebaseClient.call("capturePayPalOrder", { orderId: data.orderID });
-          updateCreditBalance(result.balance);
-          await loadCreditHistory();
-          paypalPaymentStatus.textContent = `${result.coins} 코인 충전이 확인되었습니다. PayPal 거래는 서버에서 검증됐습니다.`;
-        } catch (error) {
-          paypalPaymentStatus.textContent = `결제 완료 여부를 서버에서 확인하지 못했습니다. 다시 상태를 확인해 주세요: ${error.message}`;
-        }
-      },
-      onCancel: () => {
-        paypalPaymentStatus.textContent = "PayPal 결제가 취소되었습니다. 코인은 지급되지 않았습니다.";
-      },
-      onError: () => {
-        paypalPaymentStatus.textContent = "PayPal 결제를 시작하지 못했습니다. 결제 설정과 네트워크를 확인해 주세요.";
+  if (!currentUser || selectedPayPalPackageId !== product.id) return;
+  const container = document.getElementById(`paypal-button-${product.id}`);
+  if (!container?.isConnected) return;
+  const button = paypal.Buttons({
+    style: { layout: "vertical", shape: "rect", label: "paypal", height: 36 },
+    createOrder: async () => {
+      if (!currentUser || !firebaseClient) throw new Error("Google login is required.");
+      const order = await firebaseClient.call("createPayPalOrder", {
+        requestId: crypto.randomUUID(),
+        packageId: product.id
+      });
+      return order.orderId;
+    },
+    onApprove: async (data) => {
+      paypalPaymentStatus.textContent = "PayPal 결제를 서버에서 확인하고 있습니다.";
+      try {
+        const result = await firebaseClient.call("capturePayPalOrder", { orderId: data.orderID });
+        updateCreditBalance(result.balance);
+        await loadCreditHistory();
+        paypalPaymentStatus.textContent = `${result.coins} 코인 충전이 확인되었습니다. PayPal 거래는 서버에서 검증됐습니다.`;
+      } catch (error) {
+        paypalPaymentStatus.textContent = `결제 완료 여부를 서버에서 확인하지 못했습니다. 다시 상태를 확인해 주세요: ${error.message}`;
       }
-    });
-    if (button.isEligible()) await button.render(container);
-  }
+    },
+    onCancel: () => {
+      paypalPaymentStatus.textContent = "PayPal 결제가 취소되었습니다. 코인은 지급되지 않았습니다.";
+    },
+    onError: () => {
+      paypalPaymentStatus.textContent = "PayPal 결제를 시작하지 못했습니다. 결제 설정과 네트워크를 확인해 주세요.";
+    }
+  });
+  if (button.isEligible()) await button.render(container);
 }
 
 async function loadPayPalConfiguration() {
@@ -661,13 +696,30 @@ async function loadPayPalConfiguration() {
       return;
     }
     renderPayPalPackages();
-    await renderPayPalButtons();
-    paypalPaymentStatus.textContent = "PayPal 결제 완료 후 코인이 지급됩니다.";
+    paypalPaymentStatus.textContent = "충전 상품을 선택하세요.";
   } catch (error) {
     paypalPaymentStatus.textContent = "충전 정보를 불러오지 못했습니다.";
     renderPayPalPackages();
   }
 }
+
+paypalPackageSelect.addEventListener("change", async () => {
+  selectedPayPalPackageId = paypalPackageSelect.value;
+  renderSelectedPayPalPackage();
+  if (!selectedPayPalPackageId) {
+    paypalPaymentStatus.textContent = "충전 상품을 선택하세요.";
+    return;
+  }
+  paypalPaymentStatus.textContent = "PayPal 결제 버튼을 준비하고 있습니다.";
+  try {
+    await renderPayPalButtons(selectedPayPalPackageId);
+    if (getSelectedPayPalPackage(paypalConfig?.packages, selectedPayPalPackageId)) {
+      paypalPaymentStatus.textContent = "PayPal 결제 완료 후 코인이 지급됩니다.";
+    }
+  } catch {
+    paypalPaymentStatus.textContent = "PayPal 버튼을 불러오지 못했습니다.";
+  }
+});
 
 async function connectFirebaseAccount() {
   try {
