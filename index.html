@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261226-provider-key-links">
   <script src="firebase-config.js"></script>
-  <script type="module" src="app.js?v=20261226-language-default"></script>
+  <script type="module" src="app.js?v=20261226-v014"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -37,13 +37,12 @@
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark">S</span> subio<span class="brand-period">.</span></div>
         <div class="topbar-spacer"></div>
-        <label class="language-switcher" for="language-select">
-          <span class="sr-only">언어 선택</span>
+        <div class="language-switcher">
           <select id="language-select" aria-label="언어 선택">
             <option value="ko">한국어</option>
             <option value="en">English</option>
           </select>
-        </label>
+        </div>
         <span id="account-status" class="account-status" role="status">Firebase 미설정</span>
         <span id="topbar-credit-balance" class="credit-balance" aria-live="polite">-- 코인</span>
         <button id="account-auth-button" class="button button-secondary account-button" type="button">Google 로그인</button>
@@ -58,7 +57,7 @@
           <h1>영상의 언어 장벽을<br><span>가볍게 넘어요.</span></h1>
           <p class="hero-description">웹에서는 계정·AI 키·코인을 관리하고, 영상 자막 생성과 번역은 Android APK에서 이용하세요.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/forwin-arch/subio-downloads/releases/download/v0.1.3/Subio.apk">Android APK 다운로드 <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="https://github.com/forwin-arch/subio-downloads/releases/download/v0.1.4/Subio.apk">Android APK 다운로드 <span aria-hidden="true">↓</span></a>
             <a class="button button-download" href="#ai-settings">계정 및 AI 키 관리 <span aria-hidden="true">↘</span></a>
           </div>
         </div>
@@ -84,8 +83,8 @@
           <div><small>가입 혜택</small><strong>100코인 무료 제공</strong></div>
         </article>
         <article class="metric-card">
-          <span class="metric-icon orange" aria-hidden="true">₩</span>
-          <div><small>충전 기준</small><strong>3,000원 = 100코인</strong></div>
+          <span class="metric-icon orange" aria-hidden="true">$</span>
+          <div><small>충전 기준</small><strong>100코인부터 US$2</strong></div>
         </article>
       </section>
 
@@ -335,7 +334,7 @@
         <div class="roadmap-grid">
           <article class="roadmap-card"><span>01</span><h3>영상번역 및 자막</h3><p>영상 자막 생성·번역은 Android APK에서만 제공합니다. 자막을 미리보기로 확인한 뒤 SRT로 저장할 수 있습니다.</p></article>
           <article class="roadmap-card"><span>02</span><h3>서비스 기능만 제공</h3><p>번역 AI는 사용자가 Gemini 등 공급자와 별도 계약하고, 본인이 등록한 API 키로 서비스를 이용합니다.</p></article>
-          <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 3,000원으로 100코인을 충전할 수 있습니다.</p></article>
+          <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 100코인은 US$2, 600코인은 US$10, 8,000코인은 US$100입니다.</p></article>
         </div>
       </section>
       <footer class="footer"><span>SUBIO · 영상 자막 번역</span><button id="admin-entry" class="footer-admin-button" type="button" aria-controls="admin" aria-expanded="false">관리자</button></footer>
