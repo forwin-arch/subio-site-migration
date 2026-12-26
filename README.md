@@ -10,10 +10,10 @@ GitHub Pages에 공개되는 Subio 계정 관리·서비스 안내 페이지입�
 
 ## Android APK
 
-[최신 Subio APK 다운로드](https://github.com/forwin-arch/subio-downloads/releases/download/v0.1.1-android-test.1/Subio.apk)
+[최신 Subio APK 다운로드](https://github.com/forwin-arch/subio-downloads/releases/download/v0.1.2-android-test.1/Subio.apk)
 
 ## 웹 배포
 
 `main` 브랜치에 변경을 push하면 GitHub Actions가 GitHub Pages에 정적 사이트를 배포합니다.
 
-브랜드와 GitHub 저장소·Pages 경로는 Subio (`https://forwin-arch.github.io/subio/`)를 사용합니다.
+공개 웹 주소는 `https://forwin-arch.github.io/subio-site-migration/`입니다.
