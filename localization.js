@@ -112,6 +112,7 @@ const translations = [
   ["저장된 API 키를 삭제하지 못했습니다:", "Could not delete the saved API key:"],
   ["로그아웃에 실패했습니다:", "Could not sign out:"],
   ["로그인에 실패했습니다.", "Sign-in failed."],
+  ["로그인에 실패했습니다. 3초 후 다시 시도해 주세요.", "Sign-in failed. Please try again in 3 seconds."],
   ["로그인 완료", "Signed in successfully"],
   ["PayPal 거래는 서버에서 검증됐습니다.", "The PayPal transaction was verified by the server."],
   ["기존 quote가 만료되어 최신 처리량으로 다시 계산했습니다. 확인 후 다시 확정해 주세요.", "The previous estimate expired and was recalculated from processed audio. Review and confirm again."],

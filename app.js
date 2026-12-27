@@ -5,7 +5,8 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261227-privacy-consent";
+import { getUiLanguage } from "./localization.js?v=20261227-admin-login-cooldown";
+import { ADMIN_LOGIN_COOLDOWN_MS, isAdminLoginAttemptBlocked } from "./admin-login-policy.js?v=20261227-admin-login-cooldown";
 import { getSelectedPayPalPackage } from "./paypal-package-selection.js";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
@@ -99,6 +100,8 @@ let paypalConfig = null;
 let paypalSdkPromise = null;
 let selectedPayPalPackageId = "";
 let adminAuthorized = false;
+let adminLoginInProgress = false;
+let adminLoginCooldownUntil = 0;
 let adminMembers = [];
 let adminPageTokens = [null];
 let adminPageIndex = 0;
@@ -790,21 +793,38 @@ accountAuthButton.addEventListener("click", async () => {
 
 adminLoginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (isAdminLoginAttemptBlocked(adminLoginInProgress, adminLoginCooldownUntil)) return;
   if (!firebaseClient || !firebaseClient.configured) {
     adminLoginStatus.textContent = "로그인을 사용할 수 없습니다.";
     return;
   }
   const password = adminPasswordInput.value;
+  adminLoginInProgress = true;
+  adminPasswordInput.disabled = true;
   adminLoginButton.disabled = true;
   adminLoginStatus.textContent = "로그인 중…";
+  let loginFailed = false;
   try {
     await firebaseClient.signInWithAdminPassword(password);
     adminLoginStatus.textContent = "로그인 완료";
   } catch {
-    adminLoginStatus.textContent = "로그인에 실패했습니다.";
+    loginFailed = true;
+    adminLoginStatus.textContent = "로그인에 실패했습니다. 3초 후 다시 시도해 주세요.";
   } finally {
     adminPasswordInput.value = "";
-    adminLoginButton.disabled = false;
+    adminLoginInProgress = false;
+    if (loginFailed) {
+      adminLoginCooldownUntil = Date.now() + ADMIN_LOGIN_COOLDOWN_MS;
+      window.setTimeout(() => {
+        if (isAdminLoginAttemptBlocked(adminLoginInProgress, adminLoginCooldownUntil)) return;
+        adminPasswordInput.disabled = false;
+        adminLoginButton.disabled = false;
+        adminLoginStatus.textContent = "로그인에 실패했습니다.";
+      }, ADMIN_LOGIN_COOLDOWN_MS);
+    } else {
+      adminPasswordInput.disabled = false;
+      adminLoginButton.disabled = false;
+    }
   }
 });
 
