@@ -10,7 +10,7 @@ GitHub Pages에 공개되는 Subio 계정 관리·서비스 안내 페이지입�
 
 ## Android APK
 
-[최신 Subio APK 다운로드](https://github.com/forwin-arch/subio-downloads/releases/download/v0.1.7/Subio.apk)
+[최신 Subio APK 다운로드](https://github.com/forwin-arch/subio-downloads/releases/download/v0.1.8/Subio.apk)
 
 ## 웹 배포
 
