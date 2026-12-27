@@ -28,6 +28,7 @@ const providerSelect = document.querySelector("#provider-key-provider");
 const providerKeyIssuanceLink = document.querySelector("#provider-key-issuance-link");
 const providerLabelInput = document.querySelector("#provider-key-label");
 const providerApiKeyInput = document.querySelector("#provider-api-key");
+const providerKeyStorageConsent = document.querySelector("#provider-key-storage-consent");
 const speechProviderSelect = document.querySelector("#speech-provider-select");
 const translationProviderSelect = document.querySelector("#translation-provider-select");
 const providerRoutingStatus = document.querySelector("#provider-routing-status");
@@ -74,6 +75,7 @@ const adminGrantButton = document.querySelector("#admin-grant-button");
 const adminGrantStatus = document.querySelector("#admin-grant-status");
 
 const AI_ROUTING_STORAGE_KEY = "subly.ai-routing.v1";
+const PROVIDER_KEY_CONSENT_POLICY_VERSION = "2026-12-27";
 function clearLegacyApiKey() {
   try {
     window.localStorage.removeItem("subly.ai-settings.v1");
@@ -927,11 +929,22 @@ saveAiSettingsButton.addEventListener("click", async () => {
     accountAuthButton.focus();
     return;
   }
+  if (!providerKeyStorageConsent.checked) {
+    aiSettingsStatus.textContent = "API 키를 서버에 저장하려면 동의 확인란을 선택해 주세요.";
+    providerKeyStorageConsent.focus();
+    return;
+  }
   const provider = providerSelect.value;
   const label = providerLabelInput.value.trim() || `${providerLabels[provider]} 키`;
   saveAiSettingsButton.disabled = true;
   try {
-    await firebaseClient.call("saveProviderCredential", { provider, label, apiKey });
+    await firebaseClient.call("saveProviderCredential", {
+      provider,
+      label,
+      apiKey,
+      consent: true,
+      consentPolicyVersion: PROVIDER_KEY_CONSENT_POLICY_VERSION
+    });
     providerApiKeyInput.value = "";
     providerLabelInput.value = "";
     aiSettingsStatus.textContent = `${providerLabels[provider]} 키를 계정에 저장했습니다. 키 원문은 브라우저로 다시 전달되지 않습니다.`;

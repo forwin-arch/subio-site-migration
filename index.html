@@ -239,6 +239,10 @@
             <label class="ai-key-field" for="provider-api-key">API 키
               <input id="provider-api-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="공급자에서 발급한 API 키">
             </label>
+            <label class="provider-key-consent" for="provider-key-storage-consent">
+              <input id="provider-key-storage-consent" type="checkbox" required>
+              <span>AI 공급자 API 키가 Firebase 서버 저장소에 저장되고 자막 요청 처리에 사용되는 데 동의합니다.</span>
+            </label>
             <div class="ai-settings-actions">
               <button id="save-ai-settings" class="button button-primary" type="button">계정에 키 추가</button>
             </div>
@@ -343,7 +347,7 @@
           <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 100코인은 US$2, 600코인은 US$10, 8,000코인은 US$100입니다.</p></article>
         </div>
       </section>
-      <footer class="footer"><span>SUBIO · 영상 자막 번역</span><button id="admin-entry" class="footer-admin-button" type="button" aria-controls="admin" aria-expanded="false">관리자</button></footer>
+      <footer class="footer"><span>SUBIO · 영상 자막 번역</span><a class="privacy-link" href="privacy.html">개인정보 처리방침</a><button id="admin-entry" class="footer-admin-button" type="button" aria-controls="admin" aria-expanded="false">관리자</button></footer>
     </main>
   </div>
 </body>

@@ -1,6 +1,9 @@
 const STORAGE_KEY = "subio.ui-language.v1";
 
 const translations = [
+  ["개인정보 처리방침", "Privacy Policy"],
+  ["AI 공급자 API 키가 Firebase 서버 저장소에 저장되고 자막 요청 처리에 사용되는 데 동의합니다.", "I agree that my AI provider API key will be stored in Firebase server storage and used to process subtitle requests."],
+  ["API 키를 서버에 저장하려면 동의 확인란을 선택해 주세요.", "Check the consent box before storing your API key on the server."],
   ["Subio 웹에서 계정, AI 공급자 키, 코인을 관리하고 Android APK에서 영상 자막을 번역하세요.", "Manage your account, AI provider keys, and credits on the Subio website; translate video subtitles in the Android APK."],
   ["Subio — 영상 자막 서비스", "Subio — Video Subtitle Service"],
   ["영상 자막 작업실", "Video Subtitle Studio"],

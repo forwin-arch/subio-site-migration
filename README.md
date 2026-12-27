@@ -17,3 +17,5 @@ GitHub Pages에 공개되는 Subio 계정 관리·서비스 안내 페이지입�
 `main` 브랜치에 변경을 push하면 GitHub Actions가 GitHub Pages에 정적 사이트를 배포합니다.
 
 공개 웹 주소는 `https://forwin-arch.github.io/subio-site-migration/`입니다.
+
+개인정보 처리방침: `https://forwin-arch.github.io/subio-site-migration/privacy.html`

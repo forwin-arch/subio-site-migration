@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Subio 개인정보 처리방침">
+  <meta name="theme-color" content="#101522">
+  <title>개인정보 처리방침 · Privacy Policy — Subio</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #101522; color: #e7eaf2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; }
+    main { max-width: 760px; margin: 0 auto; padding: 28px clamp(18px, 5vw, 42px); border: 1px solid #293247; border-radius: 18px; background: #171e2d; }
+    nav { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 28px; color: #b9a8ff; font-size: 14px; }
+    a { color: #c3b4ff; }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 36px); }
+    h2 { margin: 28px 0 8px; color: #f0c76a; font-size: 19px; }
+    p, li { color: #c0c7d5; font-size: 15px; line-height: 1.75; }
+    ul { padding-left: 22px; }
+    .updated { margin-top: 0; color: #8f9bb0; font-size: 13px; }
+    .contact { padding: 14px 16px; border-radius: 10px; background: #202a3c; }
+    .language { padding-top: 26px; margin-top: 40px; border-top: 1px solid #30394c; }
+    @media (max-width: 520px) { body { padding: 12px; } main { padding: 22px 18px; } nav { font-size: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="페이지 이동">
+      <a href="./index.html">Subio 홈</a>
+      <a href="#english">English</a>
+    </nav>
+
+    <section lang="ko" aria-labelledby="korean-title">
+      <h1 id="korean-title">개인정보 처리방침</h1>
+      <p class="updated">최종 업데이트: 2026년 12월 27일</p>
+      <p>Subio는 계정·영상 자막·코인 서비스를 제공하기 위해 필요한 정보를 처리합니다.</p>
+
+      <h2>처리하는 정보와 목적</h2>
+      <ul>
+        <li>Google 로그인에서 제공되는 계정 식별 정보(UID, 이메일 등)를 로그인과 계정 관리에 사용합니다.</li>
+        <li>사용자가 등록한 AI 공급자 API 키, 표시 이름 및 선택 설정을 자막 요청에 사용합니다. API 키는 저장 동의 확인 후 Firebase 서버 저장소에 보관되며, 키 목록에는 마스킹된 정보만 표시됩니다.</li>
+        <li>코인 잔액·거래 내역, 작업 처리 시간과 공급자 사용량 메타데이터를 서비스 제공, 정산 및 오류 대응에 사용합니다.</li>
+        <li>PayPal 주문 식별자, 결제 상태, 금액·통화 및 코인 지급 내역을 결제 확인과 원장 관리에 사용합니다. 카드번호와 보안 코드는 PayPal이 처리하며 Subio가 저장하지 않습니다.</li>
+      </ul>
+
+      <h2>영상 및 AI 처리</h2>
+      <p>원본 영상 파일 전체는 Subio 서버에 업로드하지 않습니다. 사용자가 요청한 작업을 위해 기기에서 추출한 오디오 구간과 언어·자막 데이터는 Firebase Functions 및 사용자가 선택한 AI 공급자에게 전송되어 처리됩니다. 재시도·작업 재개·정산을 위해 완료된 구간 결과와 사용량 정보가 서버 작업 기록에 저장될 수 있습니다. AI 공급자의 데이터 처리에는 해당 공급자의 정책이 적용됩니다.</p>
+
+      <h2>제3자 제공 및 저장</h2>
+      <p>로그인·데이터 저장·서버 처리에는 Google Firebase가, 결제에는 PayPal이, 자막 생성·번역에는 사용자가 선택한 AI 공급자가 관여합니다. 공급자 API 키는 사용자가 동의한 경우 Firebase 서버 저장소에 보관되고 서버 함수에서 사용됩니다. 키는 클라이언트에 평문으로 반환되지 않지만, 서버에서 처리되므로 종단간 암호화는 아니며 권한이 있는 서비스 운영자가 접근할 수 있습니다.</p>
+
+      <h2>보관 및 삭제</h2>
+      <p>정보는 서비스 운영, 보안, 결제 확인 및 관련 기록 보관에 필요한 기간 동안 유지될 수 있습니다. 웹에서 등록한 공급자 키는 직접 삭제할 수 있으며, 계정 또는 개인정보 삭제 요청은 아래 이메일로 문의해 주세요. 법률상 또는 분쟁·부정 이용 방지를 위해 필요한 거래 기록은 요청 후에도 일정 기간 보관될 수 있습니다.</p>
+
+      <h2>문의</h2>
+      <p class="contact">개인정보 관련 문의: <a href="mailto:daekyob@gmail.com">daekyob@gmail.com</a></p>
+    </section>
+
+    <section id="english" class="language" lang="en" aria-labelledby="english-title">
+      <h1 id="english-title">Privacy Policy</h1>
+      <p class="updated">Last updated: December 27, 2026</p>
+      <p>Subio processes information needed to provide account, video-subtitle, and credit services.</p>
+
+      <h2>Information and purposes</h2>
+      <ul>
+        <li>Google sign-in account identifiers, such as your Firebase UID and email, are used for authentication and account management.</li>
+        <li>Your AI provider API keys, display labels, and provider selections are used for subtitle requests. An API key is stored in Firebase server storage only after you check the storage-consent box. The key list shows masked values.</li>
+        <li>Credit balances and transaction history, job processing duration, and provider usage metadata are used to operate the service, calculate charges, and troubleshoot issues.</li>
+        <li>PayPal order identifiers, payment status, amount, currency, and credit transactions are used to verify payments and maintain the ledger. PayPal processes card numbers and security codes; Subio does not store them.</li>
+      </ul>
+
+      <h2>Video and AI processing</h2>
+      <p>The original video file is not uploaded to Subio servers. Audio segments extracted on the device and the language and subtitle data needed for your requested job are sent to Firebase Functions and the AI provider you selected for processing. Completed segment results and usage information may be stored in server-side job records to support retries, resuming, and settlement. The selected AI provider's policies apply to its processing.</p>
+
+      <h2>Third parties and storage</h2>
+      <p>Google Firebase supports sign-in, data storage, and server processing; PayPal handles payments; and your selected AI provider handles subtitle generation or translation. Provider API keys are stored in Firebase server storage only with your consent and are used by server functions. Keys are not returned to clients in plaintext, but they are processed server-side, are not protected by end-to-end encryption, and may be accessed by authorized service operators.</p>
+
+      <h2>Retention and deletion</h2>
+      <p>Information may be retained as needed to operate the service, maintain security, verify payments, and keep required records. You can delete registered provider keys from the website. To request account or personal-data deletion, contact us below. Transaction records may be retained for a period when needed for legal obligations, disputes, or abuse prevention.</p>
+
+      <h2>Contact</h2>
+      <p class="contact">Privacy inquiries: <a href="mailto:daekyob@gmail.com">daekyob@gmail.com</a></p>
+    </section>
+  </main>
+</body>
+</html>
