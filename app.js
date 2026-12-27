@@ -5,7 +5,7 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261227-paypal-package-select";
+import { getUiLanguage } from "./localization.js?v=20261227-privacy-consent";
 import { getSelectedPayPalPackage } from "./paypal-package-selection.js";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
