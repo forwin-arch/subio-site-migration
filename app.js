@@ -5,9 +5,9 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261227-admin-login-cooldown";
+import { getUiLanguage } from "./localization.js?v=20261231-open-special-seo";
 import { ADMIN_LOGIN_COOLDOWN_MS, isAdminLoginAttemptBlocked } from "./admin-login-policy.js?v=20261227-admin-login-cooldown";
-import { getSelectedPayPalPackage } from "./paypal-package-selection.js";
+import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-open-special-seo";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
 const videoInput = document.querySelector("#video-input");
@@ -44,6 +44,7 @@ const topbarCreditBalance = document.querySelector("#topbar-credit-balance");
 const sidebarCreditBalance = document.querySelector("#sidebar-credit-balance");
 const coinTopupBalance = document.querySelector("#coin-topup-balance");
 const paypalPaymentStatus = document.querySelector("#paypal-payment-status");
+const openingPromoNote = document.querySelector("#opening-promo-note");
 const paypalPackageSelect = document.querySelector("#paypal-package-select");
 const coinPackageList = document.querySelector("#coin-package-list");
 const creditHistoryStatus = document.querySelector("#credit-history-status");
@@ -588,7 +589,7 @@ function renderPayPalPackages() {
   const options = packages.map((product) => {
     const option = document.createElement("option");
     option.value = product.id;
-    option.textContent = `${product.label} · ${product.coins} 코인 · ${formatPayPalPackageAmount(product.amountMinor)}`;
+    option.textContent = `${product.label} · ${getPayPalPackageSummary(product, formatPayPalPackageAmount(product.amountMinor), getUiLanguage() === "en")}`;
     return option;
   });
   paypalPackageSelect.replaceChildren(placeholder, ...options);
@@ -622,7 +623,7 @@ function renderSelectedPayPalPackage() {
   const name = document.createElement("strong");
   name.textContent = product.label;
   const amount = document.createElement("span");
-  amount.textContent = `${product.coins} 코인 · ${formatPayPalPackageAmount(product.amountMinor)}`;
+  amount.textContent = getPayPalPackageSummary(product, formatPayPalPackageAmount(product.amountMinor), getUiLanguage() === "en");
   const button = document.createElement("div");
   button.className = "paypal-button-container";
   button.id = `paypal-button-${product.id}`;
@@ -675,7 +676,11 @@ async function renderPayPalButtons(packageId) {
         const result = await firebaseClient.call("capturePayPalOrder", { orderId: data.orderID });
         updateCreditBalance(result.balance);
         await loadCreditHistory();
-        paypalPaymentStatus.textContent = `${result.coins} 코인 충전이 확인되었습니다. PayPal 거래는 서버에서 검증됐습니다.`;
+        const paidCoins = result.paidCoins ?? product.coins;
+        const bonusCoins = result.bonusCoins ?? 0;
+        paypalPaymentStatus.textContent = getUiLanguage() === "en"
+          ? `${result.coins} coins credited (${paidCoins} package coins + ${bonusCoins} opening-special bonus).`
+          : `${result.coins} 코인 지급 완료 (충전 ${paidCoins} + 오픈기념 할인 지급 ${bonusCoins}).`;
       } catch (error) {
         paypalPaymentStatus.textContent = `결제 완료 여부를 서버에서 확인하지 못했습니다. 다시 상태를 확인해 주세요: ${error.message}`;
       }
@@ -695,6 +700,7 @@ async function loadPayPalConfiguration() {
   paypalPaymentStatus.textContent = "PayPal 충전 설정을 확인하고 있습니다.";
   try {
     paypalConfig = await firebaseClient.call("getPayPalConfig", {});
+    openingPromoNote.hidden = paypalConfig.openingBonusEnabled !== true;
     if (!paypalConfig.enabled) {
       paypalPaymentStatus.textContent = "충전은 현재 사용할 수 없습니다.";
       renderPayPalPackages();

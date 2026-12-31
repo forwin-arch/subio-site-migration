@@ -4,12 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101522">
-  <meta name="description" content="Subio 웹에서 계정, AI 공급자 키, 코인을 관리하고 Android APK에서 영상 자막을 번역하세요.">
-  <title>Subio — 영상 자막 서비스</title>
+  <meta name="description" content="AI 영상 자막 생성·번역 앱 Subio. Android에서 영상 음성을 자막으로 만들고 번역 결과를 미리보기한 뒤 SRT로 저장하세요. 웹에서는 계정, AI 공급자 키, 코인을 관리합니다.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://forwin-arch.github.io/subio-site-migration/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="AI 영상 자막 생성·번역 앱 Subio">
+  <meta property="og:description" content="Android에서 영상 자막을 만들고 번역해 미리보기한 뒤 SRT로 저장하세요.">
+  <meta property="og:url" content="https://forwin-arch.github.io/subio-site-migration/">
+  <meta name="twitter:card" content="summary">
+  <link rel="sitemap" type="application/xml" href="https://forwin-arch.github.io/subio-site-migration/sitemap.xml">
+  <title>AI 영상 자막 생성·번역 앱 Subio | Android APK</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261227-admin-login-cooldown">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Subio","url":"https://forwin-arch.github.io/subio-site-migration/","inLanguage":"ko"}
+  </script>
   <script src="firebase-config.js"></script>
-  <script type="module" src="app.js?v=20261227-admin-login-cooldown"></script>
+  <script type="module" src="app.js?v=20261231-open-special-seo"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -264,6 +276,7 @@
           <span id="coin-topup-balance" class="beta-label">로그인 후 잔액 확인</span>
         </div>
         <div class="coin-topup-panel panel">
+          <p id="opening-promo-note" class="security-note">오픈기념 반값 할인 · 충전 시 기본 코인만큼 할인 지급</p>
           <p id="paypal-payment-status" class="ai-usage-note" role="status">로그인 후 코인을 충전할 수 있습니다.</p>
           <div class="coin-package-select">
             <label for="paypal-package-select">충전 상품</label>
@@ -344,7 +357,7 @@
         <div class="roadmap-grid">
           <article class="roadmap-card"><span>01</span><h3>영상번역 및 자막</h3><p>영상 자막 생성·번역은 Android APK에서만 제공합니다. 자막을 미리보기로 확인한 뒤 SRT로 저장할 수 있습니다.</p></article>
           <article class="roadmap-card"><span>02</span><h3>서비스 기능만 제공</h3><p>번역 AI는 사용자가 Gemini 등 공급자와 별도 계약하고, 본인이 등록한 API 키로 서비스를 이용합니다.</p></article>
-          <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 100코인은 US$2, 600코인은 US$10, 8,000코인은 US$100입니다.</p></article>
+          <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 충전 상품은 US$2/100, US$10/600, US$100/8,000 기본 코인입니다. 오픈기념으로 기본 코인만큼 추가 코인을 할인 지급합니다.</p></article>
         </div>
       </section>
       <footer class="footer"><span>SUBIO · 영상 자막 번역</span><a class="privacy-link" href="privacy.html">개인정보 처리방침</a><button id="admin-entry" class="footer-admin-button" type="button" aria-controls="admin" aria-expanded="false">관리자</button></footer>
