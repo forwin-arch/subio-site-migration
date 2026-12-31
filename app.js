@@ -5,9 +5,9 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261231-open-special-seo";
+import { getUiLanguage } from "./localization.js?v=20261231-open-special-seo-2";
 import { ADMIN_LOGIN_COOLDOWN_MS, isAdminLoginAttemptBlocked } from "./admin-login-policy.js?v=20261227-admin-login-cooldown";
-import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-open-special-seo";
+import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-open-special-seo-2";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
 const videoInput = document.querySelector("#video-input");
@@ -1367,7 +1367,7 @@ function removeVideo(id) {
     downloadSubtitleButton.disabled = true;
     jobChargePanel.hidden = true;
     confirmJobChargeButton.disabled = true;
-    subtitleStatus.textContent = "자막이 없는 영상은 음성에서 원어 자막을 만들 수 있어요.";
+    subtitleStatus.textContent = "영상 자막 변환은 Android APK에서만 가능합니다.";
     playerMessage.textContent = "";
     if (videos.length) selectVideo(videos[Math.min(index, videos.length - 1)].id);
   }

@@ -21,7 +21,7 @@
     {"@context":"https://schema.org","@type":"WebSite","name":"Subio","url":"https://forwin-arch.github.io/subio-site-migration/","inLanguage":"ko"}
   </script>
   <script src="firebase-config.js"></script>
-  <script type="module" src="app.js?v=20261231-open-special-seo"></script>
+  <script type="module" src="app.js?v=20261231-open-special-seo-2"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -96,7 +96,7 @@
         </article>
         <article class="metric-card">
           <span class="metric-icon orange" aria-hidden="true">$</span>
-          <div><small>충전 기준</small><strong>100코인부터 US$2</strong></div>
+          <div><small>오픈기념 할인</small><strong>충전 시 상품 기본 코인만큼 추가 지급</strong></div>
         </article>
       </section>
 
@@ -120,9 +120,9 @@
             <div class="library-inputs">
               <label class="upload-zone" for="video-input">
                 <span class="upload-icon" aria-hidden="true">＋</span>
-                <strong>변환할 영상 파일을 선택하거나 놓으세요</strong>
+                <strong>영상 자막 변환은 Android APK에서만 가능합니다.</strong>
                 <span>MP4 · MOV · WebM · AVI 등</span>
-                <small>영상은 이 브라우저에서 처리하고, 생성한 SRT는 다운로드할 수 있습니다.</small>
+                <small>웹에서는 계정·AI 키·코인만 관리할 수 있습니다.</small>
                 <input id="video-input" type="file" accept="video/*,.avi,.mkv" multiple disabled>
               </label>
             </div>
@@ -164,7 +164,7 @@
             <p id="subtitle-ai-settings-hint" class="conversion-note" role="status">변환 AI: Gemini · <a href="#ai-settings">AI 설정에서 API 키 등록</a></p>
             <p id="detected-language-status" class="language-detection-status" role="status">선택한 음성 AI가 원본 음성 언어를 감지합니다.</p>
             <p id="subtitle-translation-note" class="conversion-note" role="status">음성 인식 후 선택한 번역 AI가 SRT 대사만 번역합니다.</p>
-            <p id="conversion-note" class="conversion-note">기존 짧은 영상 웹 흐름은 기기에서 오디오를 추출·분할한 뒤 인증된 Firebase 함수로 전송합니다. 원본 영상은 업로드하지 않습니다. 오디오 구간은 선택한 공급자로 전송되고 해당 키 소유자의 공급자 계정에 AI 사용료가 청구될 수 있습니다.</p>
+            <p id="conversion-note" class="conversion-note">영상 자막 생성과 번역은 Android APK에서만 이용할 수 있습니다. 웹페이지에서는 영상 파일을 처리하지 않습니다.</p>
             <div id="job-charge-panel" class="job-charge-panel" hidden>
               <div>
                 <span class="eyebrow">작업 코인 정산</span>
@@ -183,7 +183,7 @@
               </div>
             </div>
             <div class="player-footer">
-              <span id="subtitle-status" class="status-text">자막이 없는 영상은 음성에서 원어 자막을 만들 수 있어요.</span>
+              <span id="subtitle-status" class="status-text">영상 자막 변환은 Android APK에서만 가능합니다.</span>
               <div class="player-actions">
                 <button id="download-subtitle-button" class="button button-secondary file-button" type="button" disabled hidden>SRT 다운로드</button>
                 <label class="button button-secondary file-button" for="subtitle-input">자막 파일 불러오기
