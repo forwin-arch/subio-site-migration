@@ -5,9 +5,9 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261231-open-special-seo-2";
+import { getUiLanguage } from "./localization.js?v=20261231-open-special-seo-3";
 import { ADMIN_LOGIN_COOLDOWN_MS, isAdminLoginAttemptBlocked } from "./admin-login-policy.js?v=20261227-admin-login-cooldown";
-import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-open-special-seo-2";
+import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-open-special-seo-3";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
 const videoInput = document.querySelector("#video-input");
@@ -44,7 +44,7 @@ const topbarCreditBalance = document.querySelector("#topbar-credit-balance");
 const sidebarCreditBalance = document.querySelector("#sidebar-credit-balance");
 const coinTopupBalance = document.querySelector("#coin-topup-balance");
 const paypalPaymentStatus = document.querySelector("#paypal-payment-status");
-const openingPromoNote = document.querySelector("#opening-promo-note");
+const openingPromoNotes = document.querySelectorAll("[data-opening-promo]");
 const paypalPackageSelect = document.querySelector("#paypal-package-select");
 const coinPackageList = document.querySelector("#coin-package-list");
 const creditHistoryStatus = document.querySelector("#credit-history-status");
@@ -700,7 +700,9 @@ async function loadPayPalConfiguration() {
   paypalPaymentStatus.textContent = "PayPal 충전 설정을 확인하고 있습니다.";
   try {
     paypalConfig = await firebaseClient.call("getPayPalConfig", {});
-    openingPromoNote.hidden = paypalConfig.openingBonusEnabled !== true;
+    openingPromoNotes.forEach((note) => {
+      note.hidden = paypalConfig.openingBonusEnabled !== true;
+    });
     if (!paypalConfig.enabled) {
       paypalPaymentStatus.textContent = "충전은 현재 사용할 수 없습니다.";
       renderPayPalPackages();

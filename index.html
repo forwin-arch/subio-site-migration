@@ -21,7 +21,7 @@
     {"@context":"https://schema.org","@type":"WebSite","name":"Subio","url":"https://forwin-arch.github.io/subio-site-migration/","inLanguage":"ko"}
   </script>
   <script src="firebase-config.js"></script>
-  <script type="module" src="app.js?v=20261231-open-special-seo-2"></script>
+  <script type="module" src="app.js?v=20261231-open-special-seo-3"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -96,7 +96,7 @@
         </article>
         <article class="metric-card">
           <span class="metric-icon orange" aria-hidden="true">$</span>
-          <div><small>오픈기념 할인</small><strong>충전 시 상품 기본 코인만큼 추가 지급</strong></div>
+          <div data-opening-promo><small>오픈기념 할인</small><strong>충전 시 상품 기본 코인만큼 추가 지급</strong></div>
         </article>
       </section>
 
@@ -276,7 +276,7 @@
           <span id="coin-topup-balance" class="beta-label">로그인 후 잔액 확인</span>
         </div>
         <div class="coin-topup-panel panel">
-          <p id="opening-promo-note" class="security-note">오픈기념 반값 할인 · 충전 시 기본 코인만큼 할인 지급</p>
+          <p id="opening-promo-note" data-opening-promo class="security-note">오픈기념 반값 할인 · 충전 시 기본 코인만큼 할인 지급</p>
           <p id="paypal-payment-status" class="ai-usage-note" role="status">로그인 후 코인을 충전할 수 있습니다.</p>
           <div class="coin-package-select">
             <label for="paypal-package-select">충전 상품</label>
@@ -357,7 +357,7 @@
         <div class="roadmap-grid">
           <article class="roadmap-card"><span>01</span><h3>영상번역 및 자막</h3><p>영상 자막 생성·번역은 Android APK에서만 제공합니다. 자막을 미리보기로 확인한 뒤 SRT로 저장할 수 있습니다.</p></article>
           <article class="roadmap-card"><span>02</span><h3>서비스 기능만 제공</h3><p>번역 AI는 사용자가 Gemini 등 공급자와 별도 계약하고, 본인이 등록한 API 키로 서비스를 이용합니다.</p></article>
-          <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 충전 상품은 US$2/100, US$10/600, US$100/8,000 기본 코인입니다. 오픈기념으로 기본 코인만큼 추가 코인을 할인 지급합니다.</p></article>
+          <article class="roadmap-card"><span>03</span><h3>서비스 비용 안내</h3><p>번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 충전 상품은 US$2/100, US$10/600, US$100/8,000 기본 코인입니다.</p><p data-opening-promo>오픈기념으로 기본 코인만큼 추가 코인을 할인 지급합니다.</p></article>
         </div>
       </section>
       <footer class="footer"><span>SUBIO · 영상 자막 번역</span><a class="privacy-link" href="privacy.html">개인정보 처리방침</a><button id="admin-entry" class="footer-admin-button" type="button" aria-controls="admin" aria-expanded="false">관리자</button></footer>
