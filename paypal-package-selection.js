@@ -8,8 +8,9 @@ export function getPayPalPackageSummary(product, priceLabel, english = false) {
   const bonusCoins = Number.isSafeInteger(product?.bonusCoins) && product.bonusCoins > 0 ? product.bonusCoins : 0;
   const totalCoins = baseCoins + bonusCoins;
   if (!Number.isSafeInteger(totalCoins)) return "";
-  if (bonusCoins === 0) return english ? `${totalCoins} coins · ${priceLabel}` : `${totalCoins} 코인 · ${priceLabel}`;
+  const formatCoins = (value) => value.toLocaleString(english ? "en-US" : "ko-KR");
+  if (bonusCoins === 0) return english ? `${formatCoins(totalCoins)} coins · ${priceLabel}` : `${formatCoins(totalCoins)} 코인 · ${priceLabel}`;
   return english
-    ? `${totalCoins} coins · ${priceLabel} (Opening special 50% off: ${baseCoins} base + ${bonusCoins} bonus)`
-    : `${totalCoins} 코인 · ${priceLabel} (오픈기념 반값 할인: 기본 ${baseCoins} + 할인 지급 ${bonusCoins})`;
+    ? `${formatCoins(totalCoins)} coins total · ${priceLabel} · ${formatCoins(baseCoins)} base + ${formatCoins(bonusCoins)} opening special bonus`
+    : `${formatCoins(totalCoins)} 코인 지급 · ${priceLabel} · 기본 ${formatCoins(baseCoins)} + 오픈기념 ${formatCoins(bonusCoins)} 추가`;
 }

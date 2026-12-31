@@ -5,9 +5,9 @@ import {
   supportedLanguages
 } from "./language-catalog.js";
 import { initializeFirebaseClient } from "./firebase-client.js";
-import { getUiLanguage } from "./localization.js?v=20261231-open-special-seo-3";
+import { getUiLanguage } from "./localization.js?v=20261231-seo-content-1";
 import { ADMIN_LOGIN_COOLDOWN_MS, isAdminLoginAttemptBlocked } from "./admin-login-policy.js?v=20261227-admin-login-cooldown";
-import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-open-special-seo-3";
+import { getPayPalPackageSummary, getSelectedPayPalPackage } from "./paypal-package-selection.js?v=20261231-seo-content-1";
 
 const WEB_SUBTITLE_CONVERSION_ENABLED = false;
 const videoInput = document.querySelector("#video-input");
@@ -579,6 +579,10 @@ function formatPayPalPackageAmount(amountMinor) {
   }).format(amount);
 }
 
+function formatCoinCount(value) {
+  return new Intl.NumberFormat(getUiLanguage() === "en" ? "en-US" : "ko-KR").format(value);
+}
+
 function renderPayPalPackages() {
   const packages = paypalConfig?.enabled && Array.isArray(paypalConfig.packages)
     ? paypalConfig.packages
@@ -620,14 +624,74 @@ function renderSelectedPayPalPackage() {
 
   const card = document.createElement("article");
   card.className = "coin-package-card";
+  const isEnglish = getUiLanguage() === "en";
+  const baseCoins = Number.isSafeInteger(product.coins) && product.coins > 0 ? product.coins : 0;
+  const bonusCoins = Number.isSafeInteger(product.bonusCoins) && product.bonusCoins > 0 ? product.bonusCoins : 0;
+  const totalCoins = baseCoins + bonusCoins;
+  card.setAttribute("aria-label", getPayPalPackageSummary(
+    product,
+    formatPayPalPackageAmount(product.amountMinor),
+    isEnglish
+  ));
+
+  const header = document.createElement("div");
+  header.className = "coin-package-header";
   const name = document.createElement("strong");
+  name.className = "coin-package-name";
   name.textContent = product.label;
-  const amount = document.createElement("span");
-  amount.textContent = getPayPalPackageSummary(product, formatPayPalPackageAmount(product.amountMinor), getUiLanguage() === "en");
+  header.append(name);
+  if (bonusCoins > 0) {
+    const badge = document.createElement("span");
+    badge.className = "coin-package-bonus-badge";
+    badge.textContent = isEnglish
+      ? `+${formatCoinCount(bonusCoins)} BONUS`
+      : `+${formatCoinCount(bonusCoins)} 할인 코인`;
+    header.append(badge);
+  }
+
+  const total = document.createElement("div");
+  total.className = "coin-package-total";
+  const totalLabel = document.createElement("span");
+  totalLabel.className = "coin-package-total-label";
+  totalLabel.textContent = isEnglish ? "TOTAL COINS" : "총 지급 코인";
+  const totalValue = document.createElement("div");
+  totalValue.className = "coin-package-total-value";
+  const totalAmount = document.createElement("strong");
+  totalAmount.textContent = formatCoinCount(totalCoins);
+  const totalUnit = document.createElement("span");
+  totalUnit.textContent = isEnglish ? "coins" : "코인";
+  totalValue.append(totalAmount, totalUnit);
+  total.append(totalLabel, totalValue);
+
+  const breakdown = document.createElement("div");
+  breakdown.className = "coin-package-breakdown";
+  const base = document.createElement("span");
+  base.textContent = isEnglish ? `${formatCoinCount(baseCoins)} base` : `기본 ${formatCoinCount(baseCoins)}`;
+  breakdown.append(base);
+  if (bonusCoins > 0) {
+    const plus = document.createElement("b");
+    plus.setAttribute("aria-hidden", "true");
+    plus.textContent = "+";
+    const bonus = document.createElement("span");
+    bonus.className = "coin-package-bonus-detail";
+    bonus.textContent = isEnglish
+      ? `Opening special ${formatCoinCount(bonusCoins)} bonus`
+      : `오픈기념 추가 ${formatCoinCount(bonusCoins)}`;
+    breakdown.append(plus, bonus);
+  }
+
+  const price = document.createElement("div");
+  price.className = "coin-package-price";
+  const priceLabel = document.createElement("span");
+  priceLabel.textContent = isEnglish ? "Amount due" : "결제 금액";
+  const priceAmount = document.createElement("strong");
+  priceAmount.textContent = formatPayPalPackageAmount(product.amountMinor);
+  price.append(priceLabel, priceAmount);
+
   const button = document.createElement("div");
   button.className = "paypal-button-container";
   button.id = `paypal-button-${product.id}`;
-  card.append(name, amount, button);
+  card.append(header, total, breakdown, price, button);
   coinPackageList.replaceChildren(card);
 }
 

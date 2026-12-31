@@ -221,15 +221,47 @@ select:disabled { color: #778398; }
 .provider-credential-actions .text-button { padding: 4px; font-size: 9px; }
 .provider-credential-actions .credential-remove { color: #e29b9b; }
 .provider-credentials .empty-state { padding: 10px 0; }
+.opening-promo-banner { position: relative; display: block; overflow: hidden; margin-bottom: 18px; padding: 19px 22px 15px; border: 1px solid #ffbd52; border-radius: 16px; background: radial-gradient(circle at 88% 20%, #ffcf5a55, transparent 26%), linear-gradient(115deg, #c82b22 0%, #ef5125 48%, #f49a20 100%); box-shadow: 0 16px 36px #b83e2538; color: #fffaf0; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.opening-promo-banner[hidden] { display: none; }
+.opening-promo-banner:hover { box-shadow: 0 20px 42px #b83e2552; color: #fff; transform: translateY(-2px); }
+.opening-promo-banner:focus-visible { outline: 3px solid #fff4aa; outline-offset: 3px; }
+.opening-promo-banner::after { position: absolute; top: -50px; right: 90px; width: 170px; height: 170px; border: 1px solid #fff4d21c; border-radius: 50%; content: ""; pointer-events: none; }
+.opening-promo-topline, .opening-promo-main { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.opening-promo-brand { padding: 5px 9px; border: 1px solid #fff5d35c; border-radius: 5px; background: #651d1a66; color: #fff0ba; font-size: 9px; font-weight: 800; letter-spacing: 1.1px; }
+.opening-promo-live { display: inline-flex; align-items: center; gap: 6px; color: #fff2d6; font-size: 9px; font-weight: 700; }
+.opening-promo-live i { width: 7px; height: 7px; border-radius: 50%; background: #fff4aa; box-shadow: 0 0 10px #fff3a7; }
+.opening-promo-main { align-items: center; margin: 14px 0 13px; }
+.opening-promo-copy h3 { margin: 0; color: #fff; font-size: clamp(20px, 2.4vw, 29px); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; }
+.opening-promo-copy p { margin: 7px 0 0; color: #fff9eb; font-size: 12px; font-weight: 700; line-height: 1.6; }
+.opening-promo-reward { display: grid; width: 92px; height: 86px; flex: 0 0 auto; align-content: center; justify-items: center; border: 1px solid #fff5cf; border-radius: 14px; background: linear-gradient(145deg, #ffe9a8, #ffbf46); box-shadow: 0 7px 20px #65200b45; color: #9c2a1d; transform: rotate(3deg); }
+.opening-promo-reward strong { font-size: 34px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+.opening-promo-reward span { margin-top: 5px; color: #85331f; font-size: 9px; font-weight: 800; }
+.opening-promo-breakdown { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid #fff4d240; border-radius: 8px; background: #681e1c47; color: #fff7e6; font-size: 9px; }
+.opening-promo-breakdown b { color: #ffd86e; font-size: 12px; }
+.opening-promo-breakdown strong { color: #fff1a9; font-size: 10px; }
+.opening-promo-cta { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 13px; border: 1px solid #fff1ae; border-radius: 999px; background: linear-gradient(135deg, #fff1b7, #ffd25f); box-shadow: 0 4px 12px #651d1a42; color: #7d251a; font-size: 10px; font-weight: 800; }
+.opening-promo-cta > span { font-size: 14px; line-height: 1; }
 .coin-topup-panel { padding: 18px; }
-.coin-package-select { display: grid; gap: 7px; margin-top: 14px; }
+.coin-package-select { display: grid; gap: 7px; margin-top: 14px; scroll-margin-top: 85px; }
 .coin-package-select label { color: #dce3f1; font-size: 10px; font-weight: 600; }
-.coin-package-select select { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid #39455f; border-radius: 9px; background: #121a28; color: #e8ecf5; font: inherit; font-size: 11px; }
+.coin-package-select select { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid #39455f; border-radius: 9px; background: #121a28; color: #e8ecf5; font: inherit; font-size: 11px; scroll-margin-top: 85px; }
 .coin-package-select select:disabled { opacity: .6; }
 .coin-package-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0 14px; }
-.coin-package-card { display: grid; gap: 8px; padding: 13px; border: 1px solid #303a50; border-radius: 10px; background: #121a28; }
-.coin-package-card strong { color: #e4ddff; font-size: 12px; }
-.coin-package-card span { color: #9aa6ba; font-size: 10px; }
+.coin-package-card { display: grid; gap: 12px; padding: 16px; border: 1px solid #82502d; border-radius: 12px; background: linear-gradient(120deg, #261c20, #211d25 55%, #2b211b); box-shadow: inset 3px 0 #f47735; }
+.coin-package-header, .coin-package-price { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.coin-package-card .coin-package-name { color: #f5e8d6; font-size: 12px; }
+.coin-package-bonus-badge { padding: 5px 8px; border: 1px solid #f5ae5d; border-radius: 20px; background: #69321f; color: #ffd294 !important; font-size: 9px !important; font-weight: 800; }
+.coin-package-total { display: grid; gap: 5px; }
+.coin-package-total-label { color: #b7ad9f !important; font-size: 9px !important; font-weight: 700; letter-spacing: .5px; }
+.coin-package-total-value { display: flex; align-items: baseline; gap: 5px; }
+.coin-package-total-value strong { color: #ffcb68; font-size: 31px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+.coin-package-total-value span { color: #f4e3cc; font-size: 11px !important; font-weight: 700; }
+.coin-package-breakdown { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 10px; border: 1px dashed #7e5540; border-radius: 8px; background: #171820; color: #c9c0b5; font-size: 9px; }
+.coin-package-breakdown b { color: #f5a346; font-size: 12px; }
+.coin-package-breakdown .coin-package-bonus-detail { color: #ffbd71; font-weight: 700; }
+.coin-package-price { padding-top: 10px; border-top: 1px solid #ffffff15; }
+.coin-package-price span { color: #aaa4a0; font-size: 9px !important; }
+.coin-package-price strong { color: #f8f4ec; font-size: 16px; }
 .paypal-button-container { min-height: 39px; }
 .credit-history { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .credit-history-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -272,6 +304,12 @@ select:disabled { color: #778398; }
 .roadmap-card > span { color: #a38cff; font-size: 10px; font-weight: 700; }
 .roadmap-card h3 { margin: 9px 0 7px; font-size: 12px; }
 .roadmap-card p { margin: 0; color: #929db0; font-size: 9px; line-height: 1.8; }
+.subtitle-seo-intro { max-width: 900px; margin: -4px 0 20px; color: #a9b2c4; font-size: 12px; line-height: 1.9; }
+.subtitle-faq-title { margin: 0 0 11px; color: #e4ddff; font-size: 14px; }
+.subtitle-faq-list { display: grid; gap: 8px; }
+.subtitle-faq-list details { padding: 13px 15px; border: 1px solid var(--border); border-radius: 11px; background: #151c2a; }
+.subtitle-faq-list summary { color: #e5e9f2; cursor: pointer; font-size: 11px; font-weight: 700; }
+.subtitle-faq-list details p { margin: 9px 0 0; color: #929db0; font-size: 10px; line-height: 1.8; }
 .footer { display: flex; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid #252e40; color: #69758b; font-size: 9px; }
 .footer span { text-align: right; }
 .privacy-link { color: inherit; text-decoration: none; }
@@ -361,6 +399,14 @@ select:disabled { color: #778398; }
   .provider-credentials-heading span { text-align: left; }
   .provider-credential-row { align-items: start; flex-direction: column; }
   .provider-credential-actions { width: 100%; justify-content: flex-end; }
+  .opening-promo-banner { padding: 15px; }
+  .opening-promo-main { align-items: flex-start; }
+  .opening-promo-copy h3 { max-width: 230px; font-size: 21px; }
+  .opening-promo-copy p { max-width: 245px; font-size: 10px; }
+  .opening-promo-reward { width: 68px; height: 68px; }
+  .opening-promo-reward strong { font-size: 27px; }
+  .opening-promo-breakdown { gap: 6px; font-size: 8px; }
+  .coin-package-card { padding: 13px; }
   .admin-panel { padding: 13px; }
   .credit-history-row { align-items: start; }
   .admin-console-heading { align-items: start; flex-direction: column; }

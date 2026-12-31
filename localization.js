@@ -1,4 +1,14 @@
 const STORAGE_KEY = "subio.ui-language.v1";
+const PAGE_METADATA = {
+  ko: {
+    title: "AI 영상 자막 자동 생성·번역 앱 Subio | SRT 자막 Android APK",
+    description: "AI 영상 자막 자동 생성과 동영상 자막 번역을 돕는 Subio Android 앱. 음성에서 타임코드 자막을 만들고 SRT 대사를 번역·미리보기한 뒤 저장하세요. 웹에서는 계정·AI 키·코인을 관리합니다."
+  },
+  en: {
+    title: "AI Video Subtitle Generator & Translator | Subio Android App",
+    description: "Create video subtitles and translate SRT dialogue with the Subio Android app. Preview timestamped subtitles before saving. Manage your account, AI keys, and credits on the website."
+  }
+};
 
 const translations = [
   ["개인정보 처리방침", "Privacy Policy"],
@@ -28,6 +38,18 @@ const translations = [
   ["영상 자막 생성·번역은 Android APK에서만 제공합니다. 자막을 미리보기로 확인한 뒤 SRT로 저장할 수 있습니다.", "Video subtitle creation and translation are available only in the Android APK. Preview subtitles and save them as SRT."],
   ["영상 자막 변환은 Android APK에서만 가능합니다.", "Video subtitle processing is available only in the Android APK."],
   ["웹에서는 계정·AI 키·코인만 관리할 수 있습니다.", "The website is for account, AI key, and credit management only."],
+  ["AI 영상 자막 자동 생성·번역", "AI video subtitle generation and translation"],
+  ["Subio Android 앱", "Subio Android app"],
+  ["동영상 자막 자동 생성과 SRT 번역을 Android APK에서 이용하세요. 웹에서는 계정·AI 공급자 키·코인을 관리합니다.", "Create video subtitles and translate SRT dialogue in the Subio Android app. Manage your account, AI provider keys, and credits on the website."],
+  ["AI 영상 자막 생성부터 SRT 번역까지", "AI video subtitles and SRT translation"],
+  ["Subio는 AI 영상 자막 자동 생성과 동영상 자막 번역을 돕는 Android 앱입니다. 영상 오디오에서 타임코드가 포함된 원어 자막을 만들고, 선택한 AI로 대사를 번역한 뒤 미리보기와 SRT 자막 파일 저장을 지원합니다. 웹페이지는 Google 계정, AI 공급자 API 키, 코인 관리용이며 영상 처리는 하지 않습니다.", "Subio is an Android app for AI video subtitle generation and translation. Create timestamped source subtitles from video audio, translate dialogue with your selected AI, preview the result, and save it as an SRT subtitle file. Use the website to manage your Google account, AI provider API keys, and credits; video processing is not available on the website."],
+  ["영상 자막·SRT 번역 자주 묻는 질문", "Video subtitles and SRT translation FAQs"],
+  ["AI 영상 자막 자동 생성은 어디에서 하나요?", "Where can I generate AI video subtitles?"],
+  ["Subio의 동영상 자막 생성·번역은 Android APK에서 제공합니다. 영상에서 음성을 구간별로 처리해 자막을 만들고, 결과를 미리보기한 뒤 SRT 자막 파일로 저장합니다. 웹사이트에서는 계정, AI 키와 코인만 관리합니다.", "Subio creates and translates video subtitles in the Android APK. It processes audio in segments, lets you preview the subtitles, and saves the result as an SRT file. The website only manages accounts, AI keys, and credits."],
+  ["SRT 번역은 어떤 AI 공급자를 사용할 수 있나요?", "Which AI providers can I use for SRT translation?"],
+  ["음성 인식 AI Gemini 또는 OpenAI가 타임코드가 있는 원어 자막을 만들고, 텍스트 번역 AI Gemini, OpenAI, DeepL 또는 Anthropic이 SRT 대사만 번역합니다. 원본 자막 번호와 타임코드는 보존합니다.", "Gemini or OpenAI speech AI creates source subtitles with timestamps. Gemini, OpenAI, DeepL, or Anthropic text AI translates only the SRT dialogue while preserving the original cue numbers and timestamps."],
+  ["긴 영상·MP4 자막 작업도 가능한가요?", "Can I process long videos and MP4 subtitles?"],
+  ["Android 앱은 기기에서 선택한 영상의 오디오를 구간별로 처리하고 완료된 작업을 이어갈 수 있도록 설계되었습니다. 실제 처리 가능 여부와 완료 시간은 파일 코덱, 기기, 네트워크와 AI 공급자 제한에 따라 달라질 수 있습니다. 영상 링크 다운로드 기능은 제공하지 않습니다.", "The Android app processes audio from a video selected on your device in segments and is designed to resume completed work. File codecs, device capability, network conditions, and AI provider limits can affect whether a job completes and how long it takes. Video-link downloading is not provided."],
   ["파일 특성에 따라 번역이 지원되지 않거나 작업이 중단될 수 있습니다.", "Depending on the file, translation may be unsupported or stop before completion."],
   ["AI 에이전시의 특성에 따라 번역이 불가하거나 제한될 수 있습니다.", "Depending on the AI provider, translation may be unavailable or limited."],
   ["Wi-Fi에서는 모바일 데이터보다 빠를 수 있지만, 속도는 네트워크·기기·AI 공급자 응답에 따라 달라집니다.", "Wi-Fi may be faster than mobile data, but speed depends on the network, device, and AI provider response."],
@@ -253,6 +275,17 @@ const translations = [
   ["내역 새로고침", "Refresh history"],
   ["PayPal 결제 완료 후 코인이 지급됩니다.", "Coins are credited after PayPal payment is confirmed."],
   ["오픈기념 반값 할인 · 충전 시 기본 코인만큼 할인 지급", "Opening special 50% off · receive bonus coins equal to the base package"],
+  ["충전하면 코인 2배 지급", "Get 2× coins when you top up"],
+  ["결제 가격은 그대로, 기본 코인만큼 추가 코인을 드려요.", "Same price, with bonus coins equal to the package's base amount."],
+  ["충전 상품 선택하기", "Choose a top-up package"],
+  ["오픈기념 진행 중", "Opening special · ongoing"],
+  ["총 지급 코인", "Total coins"],
+  ["기본 코인", "Base coins"],
+  ["같은 수량 추가", "Same amount added"],
+  ["총 2배 지급", "2× coins credited"],
+  ["총 지급 코인 2배", "2× total coins"],
+  ["기본 코인과 같은 수량의 추가 코인 지급", "Base coins plus the same amount in bonus coins"],
+  ["결제 금액", "Amount due"],
   ["할인 지급", "Discount bonus"],
   ["PayPal 충전", "PayPal top-up"],
   ["무료 코인 지급", "Free coin grant"],
@@ -280,11 +313,12 @@ const translations = [
   ["PRODUCT DIRECTION", "PRODUCT DIRECTION"],
   ["제품 방향", "Product direction"],
   ["영상번역 및 자막", "Video translation and subtitles"],
-  ["웹은 짧은 영상을, 대용량 영상은 Android APK에서 번역합니다. 자막을 미리보기로 확인한 뒤 SRT로 저장할 수 있습니다.", "Translate short videos on the web and larger videos in the Android APK. Preview subtitles, then save them as SRT."],
+  ["영상 자막 생성·번역은 Android APK에서만 제공합니다. 자막을 미리보기로 확인한 뒤 SRT로 저장할 수 있습니다.", "Video subtitle creation and translation are available only in the Android APK. Preview subtitles, then save them as SRT."],
   ["서비스 기능만 제공", "Translation tools only"],
   ["번역 AI는 사용자가 Gemini 등 공급자와 별도 계약하고, 본인이 등록한 API 키로 서비스를 이용합니다.", "Users arrange their own AI provider account, such as Gemini, and use the service with their registered API key."],
   ["서비스 비용 안내", "Service pricing"],
-  ["번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 충전 상품은 US$2/100, US$10/600, US$100/8,000 기본 코인입니다. 오픈기념으로 기본 코인만큼 추가 코인을 할인 지급합니다.", "One coin is deducted per minute translated. New accounts receive 100 free coins. Top-up packages provide 100 base coins for US$2, 600 for US$10, and 8,000 for US$100, with matching bonus coins granted for the opening special."],
+  ["번역 1분당 1코인이 차감됩니다. 가입 시 100코인을 무료 제공하며, 충전 상품은 US$2/100, US$10/600, US$100/8,000 기본 코인입니다.", "One coin is deducted per minute translated. New accounts receive 100 free coins. Base top-up packages are US$2 for 100 coins, US$10 for 600 coins, and US$100 for 8,000 coins."],
+  ["오픈기념으로 기본 코인만큼 추가 코인을 할인 지급합니다.", "The opening special grants bonus coins equal to each package's base coins."],
   ["SUBIO · 영상 자막 번역", "SUBIO · Video subtitle translation"],
   ["주 메뉴", "Main menu"],
   ["Subio 홈", "Subio home"],
@@ -599,9 +633,20 @@ function translateNode(node) {
 function applyLanguage() {
   language = readLanguage();
   document.documentElement.lang = language;
-  document.title = translateUiText("Subio — 영상 자막 서비스");
+  const metadata = PAGE_METADATA[language] ?? PAGE_METADATA.ko;
+  document.title = metadata.title;
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = translateUiText("Subio 웹에서 계정, AI 공급자 키, 코인을 관리하고 Android APK에서 영상 자막을 번역하세요.");
+  if (description) description.content = metadata.description;
+  const socialTitle = document.querySelector('meta[property="og:title"]');
+  if (socialTitle) socialTitle.content = metadata.title;
+  const socialDescription = document.querySelector('meta[property="og:description"]');
+  if (socialDescription) socialDescription.content = metadata.description;
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twitterTitle) twitterTitle.content = metadata.title;
+  const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+  if (twitterDescription) twitterDescription.content = metadata.description;
+  const socialLocale = document.querySelector('meta[property="og:locale"]');
+  if (socialLocale) socialLocale.content = language === "en" ? "en_US" : "ko_KR";
   const selector = document.querySelector("#language-select");
   if (selector) selector.value = language;
   translateNode(document.body);
