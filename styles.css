@@ -316,6 +316,13 @@ select:disabled { color: #778398; }
 .privacy-link:hover { color: #b5a3ff; text-decoration: underline; }
 .footer-admin-button { flex: 0 0 auto; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; }
 .footer-admin-button:hover { color: #b5a3ff; text-decoration: underline; }
+.analytics-consent-banner { position: fixed; z-index: 20; right: 16px; bottom: 16px; left: 16px; max-width: 860px; margin: 0 auto; padding: 16px 18px; border: 1px solid #5b4b8e; border-radius: 14px; background: #171e2d; box-shadow: 0 16px 48px #0009; color: #e7eaf2; }
+.analytics-consent-banner[hidden] { display: none; }
+.analytics-consent-banner p { margin: 0 0 12px; color: #c0c7d5; font-size: 11px; line-height: 1.7; }
+.analytics-consent-actions { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+.analytics-consent-actions a { margin-right: auto; color: #c3b4ff; font-size: 10px; }
+.analytics-consent-actions button { min-height: 34px; padding: 0 14px; border: 1px solid #424e65; border-radius: 8px; background: #202a3c; color: #e7eaf2; cursor: pointer; font: inherit; font-size: 10px; }
+.analytics-consent-actions button:last-child { border-color: #a38cff; background: #8b72e8; color: #fff; }
 
 @media (max-width: 1080px) {
   .main-content { padding-right: 28px; padding-left: 28px; }
@@ -420,4 +427,7 @@ select:disabled { color: #778398; }
   .roadmap-card { padding: 13px; }
   .footer { flex-direction: column; font-size: 8px; }
   .footer span { text-align: left; }
+  .analytics-consent-banner { right: 10px; bottom: 10px; left: 10px; padding: 13px; }
+  .analytics-consent-actions { flex-wrap: wrap; justify-content: flex-start; }
+  .analytics-consent-actions a { flex: 1 1 100%; }
 }
