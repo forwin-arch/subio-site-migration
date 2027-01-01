@@ -66,7 +66,7 @@
       <p>로그인·데이터 저장·서버 처리에는 Google Firebase가, 결제에는 PayPal이, 자막 생성·번역에는 사용자가 선택한 AI 공급자가 관여합니다. 공급자 API 키는 사용자가 동의한 경우 Firebase 서버 저장소에 보관되고 서버 함수에서 사용됩니다. 키는 클라이언트에 평문으로 반환되지 않지만, 서버에서 처리되므로 종단간 암호화는 아니며 권한이 있는 서비스 운영자가 접근할 수 있습니다.</p>
 
       <h2 id="analytics">Google Analytics</h2>
-      <p>방문자가 동의한 경우 Google Analytics 4로 페이지 조회 등 방문 통계를 수집합니다. Google은 방문 시점의 페이지 경로와 브라우저·기기 관련 정보를 처리할 수 있으며, 쿼리 문자열과 해시(fragment)는 분석 요청에 포함하지 않습니다. Subio는 Firebase UID, 이메일, API 키 또는 결제 정보를 Analytics 이벤트에 넣지 않습니다. 동의 선택은 브라우저에 저장되며 사이트의 분석 설정에서 변경하거나 철회할 수 있습니다. Google의 데이터 처리에는 Google 개인정보처리방침이 적용됩니다.</p>
+      <p>방문자가 동의한 경우 Google Analytics 4로 페이지 조회 등 방문 통계를 수집합니다. Google은 방문 시점의 페이지 경로와 브라우저·기기 관련 정보를 처리할 수 있으며, 페이지 URL과 참조 URL에서 쿼리 문자열 및 해시(fragment)는 분석 요청에 포함하지 않습니다. Subio는 Firebase UID, 이메일, API 키 또는 결제 정보를 Analytics 이벤트에 넣지 않습니다. 동의 선택은 브라우저에 저장되며 사이트의 분석 설정에서 변경하거나 철회할 수 있습니다. Google의 데이터 처리에는 Google 개인정보처리방침이 적용됩니다.</p>
 
       <h2>보관 및 삭제</h2>
       <p>정보는 서비스 운영, 보안, 결제 확인 및 관련 기록 보관에 필요한 기간 동안 유지될 수 있습니다. 웹에서 등록한 공급자 키는 직접 삭제할 수 있으며, 계정 또는 개인정보 삭제 요청은 아래 이메일로 문의해 주세요. 법률상 또는 분쟁·부정 이용 방지를 위해 필요한 거래 기록은 요청 후에도 일정 기간 보관될 수 있습니다.</p>
@@ -95,7 +95,7 @@
       <p>Google Firebase supports sign-in, data storage, and server processing; PayPal handles payments; and your selected AI provider handles subtitle generation or translation. Provider API keys are stored in Firebase server storage only with your consent and are used by server functions. Keys are not returned to clients in plaintext, but they are processed server-side, are not protected by end-to-end encryption, and may be accessed by authorized service operators.</p>
 
       <h2>Google Analytics</h2>
-      <p>When you consent, Google Analytics 4 collects page views and visit statistics. Google may process the page path and browser- or device-related information. Query strings and URL fragments are excluded from Analytics requests. Subio does not include Firebase UIDs, email addresses, API keys, or payment details in Analytics events. Your choice is saved in this browser and can be changed or withdrawn using Analytics settings on the site. Google's privacy policy applies to its data processing.</p>
+      <p>When you consent, Google Analytics 4 collects page views and visit statistics. Google may process the page path and browser- or device-related information. Query strings and URL fragments are removed from page and referrer URLs sent to Analytics. Subio does not include Firebase UIDs, email addresses, API keys, or payment details in Analytics events. Your choice is saved in this browser and can be changed or withdrawn using Analytics settings on the site. Google's privacy policy applies to its data processing.</p>
 
       <h2>Retention and deletion</h2>
       <p>Information may be retained as needed to operate the service, maintain security, verify payments, and keep required records. You can delete registered provider keys from the website. To request account or personal-data deletion, contact us below. Transaction records may be retained for a period when needed for legal obligations, disputes, or abuse prevention.</p>
@@ -112,6 +112,6 @@
       <button id="analytics-consent-accept" type="button"></button>
     </div>
   </aside>
-  <script type="module" src="analytics-consent.js?v=20270101-ga4-consent-1"></script>
+  <script type="module" src="analytics-consent.js?v=20270101-ga4-consent-2"></script>
 </body>
 </html>

@@ -55,6 +55,15 @@ function updateConsent(analyticsStorage) {
   }
 }
 
+function sanitizePageUrl(value) {
+  try {
+    const url = new URL(value);
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return "";
+  }
+}
+
 function initializeAnalytics() {
   if (!/^G-[A-Z0-9]+$/.test(MEASUREMENT_ID)) return;
   if (window.__subioAnalyticsLoaded) {
@@ -76,7 +85,8 @@ function initializeAnalytics() {
   updateConsent("granted");
   window.gtag("js", new Date());
   window.gtag("config", MEASUREMENT_ID, {
-    page_location: `${window.location.origin}${window.location.pathname}`,
+    page_location: sanitizePageUrl(window.location.href),
+    page_referrer: sanitizePageUrl(document.referrer),
     page_path: window.location.pathname,
     allow_google_signals: false,
     allow_ad_personalization_signals: false
