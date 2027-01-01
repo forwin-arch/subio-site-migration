@@ -65,14 +65,25 @@ function sanitizePageUrl(value) {
 }
 
 function initializeAnalytics() {
-  if (!/^G-[A-Z0-9]+$/.test(MEASUREMENT_ID) || typeof window.gtag !== "function") return;
+  if (!/^G-[A-Z0-9]+$/.test(MEASUREMENT_ID)) return;
   if (window.__subioAnalyticsLoaded) {
     updateConsent("granted");
     return;
   }
 
   window.__subioAnalyticsLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  });
   updateConsent("granted");
+  window.gtag("js", new Date());
   window.gtag("config", MEASUREMENT_ID, {
     page_location: sanitizePageUrl(window.location.href),
     page_referrer: sanitizePageUrl(document.referrer),
@@ -80,6 +91,11 @@ function initializeAnalytics() {
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+  document.head.append(script);
 }
 
 function clearAnalyticsCookies() {
